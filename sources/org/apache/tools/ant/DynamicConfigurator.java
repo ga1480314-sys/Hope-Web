@@ -1,0 +1,5 @@
+package org.apache.tools.ant;
+
+/* JADX INFO: loaded from: classes2.dex */
+public interface DynamicConfigurator extends DynamicAttribute, DynamicElement {
+}

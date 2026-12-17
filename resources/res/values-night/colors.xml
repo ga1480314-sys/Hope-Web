@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="activityBackground">#121212</color>
+    <color name="activityForeground">#ffffff</color>
+    <color name="ash">#535353</color>
+    <color name="deep_ash">#292929</color>
+    <color name="explorerBackground">#ff292929</color>
+    <color name="opposition">#ffffff</color>
+    <color name="ripple_ash">#b5a3a3a3</color>
+    <color name="sub_theme_color">#bababa</color>
+    <color name="theme_color">#000000</color>
+</resources>

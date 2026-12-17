@@ -1,0 +1,6 @@
+- Support MariaDB (MySQL) database server.
+- Improve the stability of PHP Server.
+- Target API version is 34 (Android 14) now.
+- Project manager's background is acrylic style now.
+- Traditional Chinese has been replaced by Spanish in Display Language. If you have set Traditional Chinese, it will be Spanish now.
+- Fix some bugs.

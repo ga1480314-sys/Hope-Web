@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:height="200dp"
+    android:width="200dp"
+    android:viewportWidth="386"
+    android:viewportHeight="386">
+    <group>
+        <path
+            android:fillColor="@drawable/_ideasky__0_res_0x7f070007"
+            android:pathData="M193,0C299.59,0 386,86.41 386,193L385.06,211.6 242.56,211.6C235.86,211.6 230.42,217.04 230.42,223.74L230.42,272.32C230.42,279.03 235.86,284.47 242.56,284.47L362.96,284.47 362.71,285C330.02,345.16 266.28,386 193,386 86.41,386 0,299.59 0,193 0,186.34 0.34,179.76 1,173.27L1.06,172.87 143.44,172.87C150.14,172.87 155.58,167.43 155.58,160.72L155.58,112.15C155.58,105.44 150.14,100 143.44,100L23.9,100 32.96,85.09C67.64,33.75 126.38,0 193,0Z"
+            android:fillType="evenOdd"/>
+    </group>
+</vector>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:icon="@drawable/undo"
+        android:id="@+id/undo"
+        android:title="@string/undo"
+        app:showAsAction="always"/>
+    <item
+        android:icon="@drawable/redo"
+        android:id="@+id/redo"
+        android:title="@string/redo"
+        app:showAsAction="always"/>
+    <item
+        android:icon="@drawable/save"
+        android:id="@+id/save"
+        android:title="@string/save"
+        app:showAsAction="always"/>
+    <item
+        android:id="@+id/format"
+        android:title="@string/format_code"
+        app:showAsAction="never"/>
+    <item
+        android:id="@+id/skip_line"
+        android:title="@string/skip_line"
+        app:showAsAction="never"/>
+    <item
+        android:id="@+id/find_and_replace"
+        android:title="@string/find_and_replace"
+        app:showAsAction="never"/>
+    <item
+        android:id="@+id/find_doc"
+        android:title="@string/find_doc"
+        app:showAsAction="never"/>
+    <item
+        android:id="@+id/close"
+        android:title="@string/close"
+        app:showAsAction="never"/>
+    <item
+        android:id="@+id/close_others"
+        android:title="@string/close_others"
+        app:showAsAction="never"/>
+    <item
+        android:id="@+id/close_all"
+        android:title="@string/close_all"
+        app:showAsAction="never"/>
+</menu>

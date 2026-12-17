@@ -1,0 +1,237 @@
+###### Class io.reactivex.internal.operators.single.SingleDoOnError (io.reactivex.internal.operators.single.SingleDoOnError)
+.class public final Lio/reactivex/internal/operators/single/SingleDoOnError;
+.super Lio/reactivex/Single;
+.source "SingleDoOnError.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lio/reactivex/internal/operators/single/SingleDoOnError$DoOnError;
+    }
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "<T:",
+        "Ljava/lang/Object;",
+        ">",
+        "Lio/reactivex/Single<",
+        "TT;>;"
+    }
+.end annotation
+
+
+# instance fields
+.field final onError:Lio/reactivex/functions/Consumer;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Lio/reactivex/functions/Consumer<",
+            "-",
+            "Ljava/lang/Throwable;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field final source:Lio/reactivex/SingleSource;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Lio/reactivex/SingleSource<",
+            "TT;>;"
+        }
+    .end annotation
+.end field
+
+
+# direct methods
+.method public constructor <init>(Lio/reactivex/SingleSource;Lio/reactivex/functions/Consumer;)V
+    .registers 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lio/reactivex/SingleSource<",
+            "TT;>;",
+            "Lio/reactivex/functions/Consumer<",
+            "-",
+            "Ljava/lang/Throwable;",
+            ">;)V"
+        }
+    .end annotation
+
+    .line 27
+    invoke-direct {p0}, Lio/reactivex/Single;-><init>()V
+
+    .line 28
+    iput-object p1, p0, Lio/reactivex/internal/operators/single/SingleDoOnError;->source:Lio/reactivex/SingleSource;
+
+    .line 29
+    iput-object p2, p0, Lio/reactivex/internal/operators/single/SingleDoOnError;->onError:Lio/reactivex/functions/Consumer;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method protected subscribeActual(Lio/reactivex/SingleObserver;)V
+    .registers 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lio/reactivex/SingleObserver<",
+            "-TT;>;)V"
+        }
+    .end annotation
+
+    .line 35
+    iget-object v0, p0, Lio/reactivex/internal/operators/single/SingleDoOnError;->source:Lio/reactivex/SingleSource;
+
+    new-instance v1, Lio/reactivex/internal/operators/single/SingleDoOnError$DoOnError;
+
+    invoke-direct {v1, p0, p1}, Lio/reactivex/internal/operators/single/SingleDoOnError$DoOnError;-><init>(Lio/reactivex/internal/operators/single/SingleDoOnError;Lio/reactivex/SingleObserver;)V
+
+    invoke-interface {v0, v1}, Lio/reactivex/SingleSource;->subscribe(Lio/reactivex/SingleObserver;)V
+
+    return-void
+.end method
+
+###### Class io.reactivex.internal.operators.single.SingleDoOnError.DoOnError (io.reactivex.internal.operators.single.SingleDoOnError$DoOnError)
+.class final Lio/reactivex/internal/operators/single/SingleDoOnError$DoOnError;
+.super Ljava/lang/Object;
+.source "SingleDoOnError.java"
+
+# interfaces
+.implements Lio/reactivex/SingleObserver;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lio/reactivex/internal/operators/single/SingleDoOnError;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x10
+    name = "DoOnError"
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Ljava/lang/Object;",
+        "Lio/reactivex/SingleObserver<",
+        "TT;>;"
+    }
+.end annotation
+
+
+# instance fields
+.field private final downstream:Lio/reactivex/SingleObserver;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Lio/reactivex/SingleObserver<",
+            "-TT;>;"
+        }
+    .end annotation
+.end field
+
+.field final synthetic this$0:Lio/reactivex/internal/operators/single/SingleDoOnError;
+
+
+# direct methods
+.method constructor <init>(Lio/reactivex/internal/operators/single/SingleDoOnError;Lio/reactivex/SingleObserver;)V
+    .registers 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lio/reactivex/SingleObserver<",
+            "-TT;>;)V"
+        }
+    .end annotation
+
+    .line 41
+    iput-object p1, p0, Lio/reactivex/internal/operators/single/SingleDoOnError$DoOnError;->this$0:Lio/reactivex/internal/operators/single/SingleDoOnError;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 42
+    iput-object p2, p0, Lio/reactivex/internal/operators/single/SingleDoOnError$DoOnError;->downstream:Lio/reactivex/SingleObserver;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public onError(Ljava/lang/Throwable;)V
+    .registers 6
+
+    .line 58
+    :try_start_0
+    iget-object v0, p0, Lio/reactivex/internal/operators/single/SingleDoOnError$DoOnError;->this$0:Lio/reactivex/internal/operators/single/SingleDoOnError;
+
+    iget-object v0, v0, Lio/reactivex/internal/operators/single/SingleDoOnError;->onError:Lio/reactivex/functions/Consumer;
+
+    invoke-interface {v0, p1}, Lio/reactivex/functions/Consumer;->accept(Ljava/lang/Object;)V
+    :try_end_7
+    .catchall {:try_start_0 .. :try_end_7} :catchall_8
+
+    goto :goto_1b
+
+    :catchall_8
+    move-exception v0
+
+    .line 60
+    invoke-static {v0}, Lio/reactivex/exceptions/Exceptions;->throwIfFatal(Ljava/lang/Throwable;)V
+
+    .line 61
+    new-instance v1, Lio/reactivex/exceptions/CompositeException;
+
+    const/4 v2, 0x2
+
+    new-array v2, v2, [Ljava/lang/Throwable;
+
+    const/4 v3, 0x0
+
+    aput-object p1, v2, v3
+
+    const/4 p1, 0x1
+
+    aput-object v0, v2, p1
+
+    invoke-direct {v1, v2}, Lio/reactivex/exceptions/CompositeException;-><init>([Ljava/lang/Throwable;)V
+
+    move-object p1, v1
+
+    .line 63
+    :goto_1b
+    iget-object v0, p0, Lio/reactivex/internal/operators/single/SingleDoOnError$DoOnError;->downstream:Lio/reactivex/SingleObserver;
+
+    invoke-interface {v0, p1}, Lio/reactivex/SingleObserver;->onError(Ljava/lang/Throwable;)V
+
+    return-void
+.end method
+
+.method public onSubscribe(Lio/reactivex/disposables/Disposable;)V
+    .registers 3
+
+    .line 47
+    iget-object v0, p0, Lio/reactivex/internal/operators/single/SingleDoOnError$DoOnError;->downstream:Lio/reactivex/SingleObserver;
+
+    invoke-interface {v0, p1}, Lio/reactivex/SingleObserver;->onSubscribe(Lio/reactivex/disposables/Disposable;)V
+
+    return-void
+.end method
+
+.method public onSuccess(Ljava/lang/Object;)V
+    .registers 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(TT;)V"
+        }
+    .end annotation
+
+    .line 52
+    iget-object v0, p0, Lio/reactivex/internal/operators/single/SingleDoOnError$DoOnError;->downstream:Lio/reactivex/SingleObserver;
+
+    invoke-interface {v0, p1}, Lio/reactivex/SingleObserver;->onSuccess(Ljava/lang/Object;)V
+
+    return-void
+.end method

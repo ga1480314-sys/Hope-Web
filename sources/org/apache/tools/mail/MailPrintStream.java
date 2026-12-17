@@ -1,0 +1,45 @@
+package org.apache.tools.mail;
+
+import java.io.OutputStream;
+import java.io.PrintStream;
+
+/* JADX INFO: compiled from: MailMessage.java */
+/* JADX INFO: loaded from: classes2.dex */
+class MailPrintStream extends PrintStream {
+    private int lastChar;
+
+    public MailPrintStream(OutputStream outputStream) {
+        super(outputStream, true);
+    }
+
+    @Override // java.io.PrintStream, java.io.FilterOutputStream, java.io.OutputStream
+    public void write(int i) {
+        if (i == 10 && this.lastChar != 13) {
+            rawWrite(13);
+            rawWrite(i);
+        } else if (i == 46 && this.lastChar == 10) {
+            rawWrite(46);
+            rawWrite(i);
+        } else {
+            rawWrite(i);
+        }
+        this.lastChar = i;
+    }
+
+    @Override // java.io.PrintStream, java.io.FilterOutputStream, java.io.OutputStream
+    public void write(byte[] bArr, int i, int i2) {
+        for (int i3 = 0; i3 < i2; i3++) {
+            write(bArr[i + i3]);
+        }
+    }
+
+    void rawWrite(int i) {
+        super.write(i);
+    }
+
+    void rawPrint(String str) {
+        for (char c : str.toCharArray()) {
+            rawWrite(c);
+        }
+    }
+}

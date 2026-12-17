@@ -1,0 +1,16 @@
+package org.apache.tools.ant.taskdefs.optional.ejb;
+
+import javax.xml.parsers.SAXParser;
+import org.apache.tools.ant.BuildException;
+import org.apache.tools.ant.Task;
+
+/* JADX INFO: loaded from: classes2.dex */
+public interface EJBDeploymentTool {
+    void configure(EjbJar.Config config);
+
+    void processDescriptor(String str, SAXParser sAXParser) throws BuildException;
+
+    void setTask(Task task);
+
+    void validateConfigured() throws BuildException;
+}

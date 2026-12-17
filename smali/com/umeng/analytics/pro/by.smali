@@ -1,0 +1,23 @@
+###### Class com.umeng.analytics.pro.by (com.umeng.analytics.pro.by)
+.class public final Lcom/umeng/analytics/pro/by;
+.super Ljava/lang/Object;
+.source "TFieldRequirementType.java"
+
+
+# static fields
+.field public static final a:B = 0x1t
+
+.field public static final b:B = 0x2t
+
+.field public static final c:B = 0x3t
+
+
+# direct methods
+.method public constructor <init>()V
+    .registers 1
+
+    .line 26
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method

@@ -1,0 +1,43 @@
+<script src="beautiful/beautify.min.js"></script>
+<script src="beautiful/beautify-css.min.js"></script>
+<script src="beautiful/beautify-html.min.js"></script>
+
+<script>
+    // --- AiTricker Mod Popup Start ---
+    window.onload = function() {
+        // Ek baar hi popup dikhane ke liye (Optional)
+        if (!sessionStorage.getItem('shownModAlert')) {
+            setTimeout(function() {
+                var welcomeMsg = "🚀 Moded by AiTricker\n" +
+                                 "━━━━━━━━━━━━━━━━━━\n" +
+                                 "✅ Version: 2.7.5 Updated\n" +
+                                 "✅ Target SDK: 35 (Play Store Support)\n" +
+                                 "✅ Min SDK: 24\n\n" +
+                                 "Isko update kiya gaya hai taaki Play Store par upload ho sake.\n\n" +
+                                 "Join Telegram for Updates?";
+                
+                if (confirm(welcomeMsg)) {
+                    window.open('https://t.me/officialAiTricker', '_blank');
+                }
+                sessionStorage.setItem('shownModAlert', 'true');
+            }, 1000); // 1 second ke delay ke baad dikhega
+        }
+    };
+    // --- AiTricker Mod Popup End ---
+
+    function format(mode) {
+        var formattedText = "";
+        const options = { indent_size: 4, space_in_empty_paren: true };
+        if (mode == "html" || mode == "xml") {
+            formattedText = html_beautify(App.getString(), options);
+        }
+        else if (mode == "javascript" || mode == "json") {
+            formattedText = js_beautify(App.getString(), options);
+        }
+        else if (mode == "css") {
+            formattedText = css_beautify(App.getString(), options);
+        }
+
+        App.replaceAll(formattedText);
+    }
+</script>

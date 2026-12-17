@@ -1,0 +1,364 @@
+###### Class org.apache.commons.lang3.time.GmtTimeZone (org.apache.commons.lang3.time.GmtTimeZone)
+.class Lorg/apache/commons/lang3/time/GmtTimeZone;
+.super Ljava/util/TimeZone;
+.source "GmtTimeZone.java"
+
+
+# static fields
+.field private static final HOURS_PER_DAY:I = 0x18
+
+.field private static final MILLISECONDS_PER_MINUTE:I = 0xea60
+
+.field private static final MINUTES_PER_HOUR:I = 0x3c
+
+.field static final serialVersionUID:J = 0x1L
+
+
+# instance fields
+.field private final offset:I
+
+.field private final zoneId:Ljava/lang/String;
+
+
+# direct methods
+.method constructor <init>(ZII)V
+    .registers 6
+
+    .line 44
+    invoke-direct {p0}, Ljava/util/TimeZone;-><init>()V
+
+    const/16 v0, 0x18
+
+    if-ge p2, v0, :cond_5d
+
+    const/16 v0, 0x3c
+
+    if-ge p3, v0, :cond_44
+
+    mul-int/lit8 v0, p2, 0x3c
+
+    add-int/2addr v0, p3
+
+    const v1, 0xea60
+
+    mul-int/2addr v0, v1
+
+    if-eqz p1, :cond_15
+
+    neg-int v0, v0
+
+    .line 52
+    :cond_15
+    iput v0, p0, Lorg/apache/commons/lang3/time/GmtTimeZone;->offset:I
+
+    .line 54
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const/16 v1, 0x9
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(I)V
+
+    const-string v1, "GMT"
+
+    .line 55
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    if-eqz p1, :cond_29
+
+    const/16 p1, 0x2d
+
+    goto :goto_2b
+
+    :cond_29
+    const/16 p1, 0x2b
+
+    .line 56
+    :goto_2b
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    .line 54
+    invoke-static {p1, p2}, Lorg/apache/commons/lang3/time/GmtTimeZone;->twoDigits(Ljava/lang/StringBuilder;I)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    const/16 p2, 0x3a
+
+    .line 57
+    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    .line 54
+    invoke-static {p1, p3}, Lorg/apache/commons/lang3/time/GmtTimeZone;->twoDigits(Ljava/lang/StringBuilder;I)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    .line 58
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    iput-object p1, p0, Lorg/apache/commons/lang3/time/GmtTimeZone;->zoneId:Ljava/lang/String;
+
+    return-void
+
+    .line 49
+    :cond_44
+    new-instance p1, Ljava/lang/IllegalArgumentException;
+
+    new-instance p2, Ljava/lang/StringBuilder;
+
+    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {p2, p3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object p2
+
+    const-string p3, " minutes out of range"
+
+    invoke-virtual {p2, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p2
+
+    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-direct {p1, p2}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw p1
+
+    .line 46
+    :cond_5d
+    new-instance p1, Ljava/lang/IllegalArgumentException;
+
+    new-instance p3, Ljava/lang/StringBuilder;
+
+    invoke-direct {p3}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {p3, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object p2
+
+    const-string p3, " hours out of range"
+
+    invoke-virtual {p2, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p2
+
+    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-direct {p1, p2}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw p1
+.end method
+
+.method private static twoDigits(Ljava/lang/StringBuilder;I)Ljava/lang/StringBuilder;
+    .registers 3
+
+    .line 38
+    div-int/lit8 v0, p1, 0xa
+
+    add-int/lit8 v0, v0, 0x30
+
+    int-to-char v0, v0
+
+    invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    rem-int/lit8 p1, p1, 0xa
+
+    add-int/lit8 p1, p1, 0x30
+
+    int-to-char p1, p1
+
+    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+
+# virtual methods
+.method public equals(Ljava/lang/Object;)Z
+    .registers 6
+
+    const/4 v0, 0x1
+
+    if-ne p0, p1, :cond_4
+
+    return v0
+
+    .line 67
+    :cond_4
+    instance-of v1, p1, Lorg/apache/commons/lang3/time/GmtTimeZone;
+
+    const/4 v2, 0x0
+
+    if-nez v1, :cond_a
+
+    return v2
+
+    .line 70
+    :cond_a
+    check-cast p1, Lorg/apache/commons/lang3/time/GmtTimeZone;
+
+    .line 71
+    iget v1, p0, Lorg/apache/commons/lang3/time/GmtTimeZone;->offset:I
+
+    iget v3, p1, Lorg/apache/commons/lang3/time/GmtTimeZone;->offset:I
+
+    if-ne v1, v3, :cond_1d
+
+    iget-object v1, p0, Lorg/apache/commons/lang3/time/GmtTimeZone;->zoneId:Ljava/lang/String;
+
+    iget-object p1, p1, Lorg/apache/commons/lang3/time/GmtTimeZone;->zoneId:Ljava/lang/String;
+
+    invoke-static {v1, p1}, Ljava/util/Objects;->equals(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_1d
+
+    goto :goto_1e
+
+    :cond_1d
+    move v0, v2
+
+    :goto_1e
+    return v0
+.end method
+
+.method public getID()Ljava/lang/String;
+    .registers 2
+
+    .line 76
+    iget-object v0, p0, Lorg/apache/commons/lang3/time/GmtTimeZone;->zoneId:Ljava/lang/String;
+
+    return-object v0
+.end method
+
+.method public getOffset(IIIIII)I
+    .registers 7
+
+    .line 81
+    iget p1, p0, Lorg/apache/commons/lang3/time/GmtTimeZone;->offset:I
+
+    return p1
+.end method
+
+.method public getRawOffset()I
+    .registers 2
+
+    .line 86
+    iget v0, p0, Lorg/apache/commons/lang3/time/GmtTimeZone;->offset:I
+
+    return v0
+.end method
+
+.method public hashCode()I
+    .registers 4
+
+    const/4 v0, 0x2
+
+    new-array v0, v0, [Ljava/lang/Object;
+
+    .line 91
+    iget v1, p0, Lorg/apache/commons/lang3/time/GmtTimeZone;->offset:I
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    aput-object v1, v0, v2
+
+    const/4 v1, 0x1
+
+    iget-object v2, p0, Lorg/apache/commons/lang3/time/GmtTimeZone;->zoneId:Ljava/lang/String;
+
+    aput-object v2, v0, v1
+
+    invoke-static {v0}, Ljava/util/Objects;->hash([Ljava/lang/Object;)I
+
+    move-result v0
+
+    return v0
+.end method
+
+.method public inDaylightTime(Ljava/util/Date;)Z
+    .registers 2
+
+    const/4 p1, 0x0
+
+    return p1
+.end method
+
+.method public setRawOffset(I)V
+    .registers 2
+
+    .line 101
+    new-instance p1, Ljava/lang/UnsupportedOperationException;
+
+    invoke-direct {p1}, Ljava/lang/UnsupportedOperationException;-><init>()V
+
+    throw p1
+.end method
+
+.method public toString()Ljava/lang/String;
+    .registers 3
+
+    .line 106
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "[GmtTimeZone id=\""
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-object v1, p0, Lorg/apache/commons/lang3/time/GmtTimeZone;->zoneId:Ljava/lang/String;
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, "\",offset="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    iget v1, p0, Lorg/apache/commons/lang3/time/GmtTimeZone;->offset:I
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const/16 v1, 0x5d
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public useDaylightTime()Z
+    .registers 2
+
+    const/4 v0, 0x0
+
+    return v0
+.end method

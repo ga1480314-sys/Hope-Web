@@ -1,0 +1,12 @@
+###### Class com.umeng.umzid.IZIDCompletionCallback (com.umeng.umzid.IZIDCompletionCallback)
+.class public interface abstract Lcom/umeng/umzid/IZIDCompletionCallback;
+.super Ljava/lang/Object;
+.source ""
+
+
+# virtual methods
+.method public abstract onFailure(Ljava/lang/String;Ljava/lang/String;)V
+.end method
+
+.method public abstract onSuccess(Ljava/lang/String;)V
+.end method
